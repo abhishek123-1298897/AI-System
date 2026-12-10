@@ -1,4 +1,7 @@
 import streamlit as st
+from src.screen.Home_screen import home_screen
+from src.screen.Student_screen import student_screen
+from src.screen.Teacher_screen import teacher_screen
 
 def main():
 
@@ -6,10 +9,10 @@ def main():
         st.session_state['login_state'] = None
     match st.session_state['login_state']:
        case 'Teacher':
-          Teacher_screen() 
+          teacher_screen() 
        case "Student":
-          Student_screen()
+          student_screen()
        case None:
-            Home_screen()
+            home_screen()
 
 main()                
